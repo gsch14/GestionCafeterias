@@ -1,0 +1,38 @@
+@model IEnumerable<GestionCafeterias.Models.Producto>
+
+@{
+    ViewData["Title"] = "Menú de la Cafetería";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Gestión de Cafeterías - Inventario de Productos</h2>
+        <a asp-action="Create" class="btn btn-success">Añadir Producto</a>
+    </div>
+
+    <table class="table table-hover table-striped border">
+        <thead class="table-dark">
+            <tr>
+                <th>Producto</th>
+                <th>Categoría</th>
+                <th>Precio</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.NombreProducto</td>
+                    <td>@item.Categoria</td>
+                    <td>$ @item.Precio.ToString("N2")</td>
+                    <td>
+                        <span class="badge @(item.Disponible ? "bg-success" : "bg-danger")">
+                            @(item.Disponible ? "Disponible" : "Agotado")
+                        </span>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
